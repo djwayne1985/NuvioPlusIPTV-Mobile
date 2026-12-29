@@ -71,6 +71,26 @@ class AppUpdaterRepositoryTest {
         )
     }
 
+    @Test
+    fun apkSelectionUsesCombinedArmOrUniversalAsset() {
+        val response = """{
+            "tag_name": "1.1.0", "assets": [
+                {"name": "nuvioiptv-mobile-universal.apk", "browser_download_url": "https://example.com/universal.apk"},
+                {"name": "nuvioiptv-mobile-arm64-v8a-armeabi-v7a.apk", "browser_download_url": "https://example.com/arm.apk"}
+            ]
+        }"""
+        for (abi in listOf("arm64-v8a", "armeabi-v7a")) {
+            assertEquals(
+                "nuvioiptv-mobile-arm64-v8a-armeabi-v7a.apk",
+                AppUpdaterRepository.selectUpdate(response, UpdateChannel.STABLE, listOf(abi))?.assetName,
+            )
+        }
+        assertEquals(
+            "nuvioiptv-mobile-universal.apk",
+            AppUpdaterRepository.selectUpdate(response, UpdateChannel.STABLE, listOf("x86_64"))?.assetName,
+        )
+    }
+
     private fun select(response: String, channel: UpdateChannel): AppUpdate? =
         AppUpdaterRepository.selectUpdate(response, channel, listOf("arm64-v8a"))
 }

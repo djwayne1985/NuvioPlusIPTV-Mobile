@@ -10,7 +10,9 @@ Use the repository's regular Android Full build. The first configuration fetches
 
 ## Using the features
 
-Enable NuTube and Music under Live TV settings. Open either from the Live TV menu. The top row switches between the offline or personal library and the online service. Horizontal rows scroll sideways.
+NuTube and Music are enabled by default; change them under Live TV settings. SponsorBlock is on by default in NuTube. Open either from the Live TV menu. The top row switches between the offline or personal library and the online service. Horizontal rows scroll sideways.
+
+For a single Android APK, pass `-Pnuvio.apkAbis=arm` for both ARM architectures or `-Pnuvio.apkAbis=all` for ARM and x86. Updates use GitHub releases from `djwayne1985/NuvioPlusIPTV-Mobile`; future APKs must use a higher version and the same signing key.
 
 * Under NuTube, choose **Discover & account**. The Account tab supports device activation, account selection and sign-out. The Settings tab manages filters, tab visibility, quality, compatibility, autoplay, captions, live chat and community services. A separate opt-in Home row reads unfinished videos from this profile without starting an online session.
 * For NuTube downloads, use Download in the video controls or More menu. Return to Saved & downloads for progress, playback, export and removal. Downloads require a compatible public audio and video stream. Playback authorization and downloaded file access are separate.

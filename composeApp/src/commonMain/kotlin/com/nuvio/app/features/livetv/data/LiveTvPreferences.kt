@@ -898,7 +898,7 @@ internal open class LiveTvPreferencesStore {
         menuBoolKeys.forEach { k ->
             val value = p[my(k, id, g)]
             if (value != null) mut()[k] = value
-            else if (k in optInPages && p.bool(k) == true) mut()[k] = false
+            else if (k in optInPages) mut()[k] = true
         }
         menuStringKeys.forEach { k -> p[my(k, id, g)]?.let { mut()[k] = it } }
         return m ?: p
