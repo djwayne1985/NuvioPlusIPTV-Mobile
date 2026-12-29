@@ -56,6 +56,13 @@ val requestedTaskNames = gradle.startParameter.taskNames.map { it.substringAfter
 val buildsReleaseApks = requestedTaskNames.any {
     it.startsWith("assemble", ignoreCase = true) && it.endsWith("Release", ignoreCase = true)
 }
+val apkAbis = providers.gradleProperty("nuvio.apkAbis").orNull?.let {
+    when (it) {
+        "arm" -> listOf("arm64-v8a", "armeabi-v7a")
+        "all" -> listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
+        else -> error("nuvio.apkAbis must be 'arm' or 'all'")
+    }
+}
 
 android {
     namespace = "com.nuvio.android"
@@ -76,6 +83,7 @@ android {
 
     defaultConfig {
         applicationId = "com.nuvio.livetv.mobile"
+        apkAbis?.let { ndk.abiFilters.addAll(it) }
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
         versionCode = releaseAppVersionCode
@@ -151,7 +159,7 @@ android {
 
     splits {
         abi {
-            isEnable = buildsReleaseApks
+            isEnable = apkAbis == null && buildsReleaseApks
             reset()
             include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
             isUniversalApk = false

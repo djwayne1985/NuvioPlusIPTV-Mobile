@@ -133,7 +133,7 @@ object YouTubeSettings {
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(YouTubeAccountScopes.file(PREFS), Context.MODE_PRIVATE)
 
-    fun sponsorBlockEnabled(context: Context) = prefs(context).getBoolean(KEY_SPONSORBLOCK, false)
+    fun sponsorBlockEnabled(context: Context) = prefs(context).getBoolean(KEY_SPONSORBLOCK, true)
 
     fun setSponsorBlockEnabled(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY_SPONSORBLOCK, enabled).apply()

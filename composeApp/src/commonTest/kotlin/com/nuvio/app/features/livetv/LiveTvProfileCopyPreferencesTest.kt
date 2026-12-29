@@ -27,6 +27,25 @@ class LiveTvProfileCopyPreferencesTest {
     private fun TestStore.str(key: String): String? = (rawData.value[key] as? PrefValue.Str)?.value
 
     @Test
+    fun mediaPagesDefaultOnPerProfileAndCopyExplicitChoices() {
+        val store = TestStore()
+        assertTrue(store.currentSettings().musicEnabled)
+        assertTrue(store.currentSettings().videosEnabled)
+        store.updateSettings { it.copy(musicEnabled = false, videosEnabled = false) }
+
+        store.onProfileChanged(2)
+        assertTrue(store.currentSettings().musicEnabled)
+        assertTrue(store.currentSettings().videosEnabled)
+        store.copyProfileChoices(sourceId = 1, targetId = 2)
+        assertFalse(store.currentSettings().musicEnabled)
+        assertFalse(store.currentSettings().videosEnabled)
+
+        store.onProfileChanged(3)
+        assertTrue(store.currentSettings().musicEnabled)
+        assertTrue(store.currentSettings().videosEnabled)
+    }
+
+    @Test
     fun copyCarriesChoicesAndKeepsHistoryAndReminders() {
         val store = TestStore()
         // First profile: favorites, a hidden group, a menu, Sports off, a followed show.
