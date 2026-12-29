@@ -59,8 +59,9 @@ val buildsReleaseApks = requestedTaskNames.any {
 val apkAbis = providers.gradleProperty("nuvio.apkAbis").orNull?.let {
     when (it) {
         "arm" -> listOf("arm64-v8a", "armeabi-v7a")
+        "x86" -> listOf("x86", "x86_64")
         "all" -> listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
-        else -> error("nuvio.apkAbis must be 'arm' or 'all'")
+        else -> error("nuvio.apkAbis must be 'arm', 'x86' or 'all'")
     }
 }
 
